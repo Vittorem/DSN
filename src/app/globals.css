@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F0F4F8;
+  --foreground: #1A2332;
+  
+  --accent: #1A6FD4;
+  --accent-foreground: #FFFFFF;
+  
+  --muted: #8A9BB0;
+  --muted-foreground: #4A5568;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --font-syne: var(--font-syne);
+  --font-epilogue: var(--font-epilogue);
+  
+  --radius-rl: 14px;
+  --radius-r: 10px;
+}
+
+@layer base {
+  * {
+    @apply border-black/10;
+  }
+  body {
+    @apply bg-background text-foreground font-epilogue antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-syne font-bold;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+}
